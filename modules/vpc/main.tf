@@ -3,10 +3,7 @@ resource "aws_vpc" "vpc" {
   instance_tenancy = "default"
   enable_dns_hostnames = true
   enable_dns_support   = true
-  enable_classiclink   = false
-  enable_classiclink_dns_support = false
   assign_generated_ipv6_cidr_block = false
-
 
 
  # tags to assign to the resource.
@@ -38,7 +35,7 @@ resource "aws_subnet" "pub_sub1" {
     tags = {
     Name                        = "pub-sub1"
     "kubernetes.io/cluster/${var.PROJECT_NAME}" = "shared"
-    "kubernetes.io/role/elb" = 1
+    "kubernetes.io/role/elb" = "1"
   }
 }
 
@@ -54,7 +51,7 @@ resource "aws_subnet" "pub_sub2" {
   tags = {
     Name                        = "pub-sub2"
     "kubernetes.io/cluster/${var.PROJECT_NAME}" = "shared"
-    "kubernetes.io/role/elb" = 1
+    "kubernetes.io/role/elb" = "1"
   }
 }
 
@@ -98,7 +95,7 @@ resource "aws_subnet" "pri_sub3" {
   tags = {
     Name                        = "pri-sub3"
     "kubernetes.io/cluster/${var.PROJECT_NAME}" = "shared"
-    "kubernetes.io/role/internal-elb" = 1
+    "kubernetes.io/role/internal-elb" = "1"
   }
 }
 
@@ -113,6 +110,6 @@ resource "aws_subnet" "pri_sub4" {
   tags = {
     Name                        = "pri-sub4"
     "kubernetes.io/cluster/${var.PROJECT_NAME}" = "shared"
-    "kubernetes.io/role/internal-elb" = 1
+    "kubernetes.io/role/internal-elb" = "1"
   }
 }

@@ -29,7 +29,7 @@ resource "aws_nat_gateway" "nat_gw1" {
 
   # To ensure proper ordering, it is recommended to add an explicit dependency
   # on the Internet Gateway for the VPC.
-  depends_on = [var.IGW_ID]
+  # depends_on = [var.IGW_ID]
 }
 
 resource "aws_nat_gateway" "nat_gw2" {
@@ -42,7 +42,7 @@ resource "aws_nat_gateway" "nat_gw2" {
 
   # To ensure proper ordering, it is recommended to add an explicit dependency
   # on the Internet Gateway for the VPC.
-  depends_on = [var.IGW_ID]
+  #depends_on = [var.IGW_ID]
 }
 
 # create private route table pri-rt-a and add route through nat_gw1
