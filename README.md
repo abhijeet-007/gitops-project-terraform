@@ -1,77 +1,87 @@
 
 # Provisioning the Amazon EKS cluster using Terraform
-This repository contains the terraform file code, which we can use to provision the **Amazon EKS** cluster as part of Project 4 of our **10WeeksofCloudOps** series! In this comprehensive hands-on project, we dive deep into the world of **GitOps and ArgoCD**, demonstrating how to implement these essential DevOps practices step by step by **dockerizing** the application and provisioning the infrastructure using **Terraform**(this repo).
 
-## 💪Complete Hands-on video tutorial for this project. Click here 👇
-[![GitOps , ArgoCD, Terraform](https://i9.ytimg.com/vi_webp/LgBnbmfsIdA/mqdefault.webp?v=65001550&sqp=CMyFgqgG&rs=AOn4CLB-7wLlJjUqu2q7dOdDMdQRyQ46TA)](https://youtu.be/LgBnbmfsIdA "GitOps|ArgoCD|Terraform")
+Over the past few weeks, I worked on building an end-to-end GitOps deployment pipeline on AWS, combining Infrastructure as Code, Kubernetes, CI/CD automation, and GitOps practices. This repository contains the Terraform code to provision the **Amazon EKS** cluster infrastructure. The project demonstrates how to implement **GitOps with ArgoCD** step by step — dockerizing the application, provisioning the infrastructure using **Terraform**, and automating deployments through a **Kubernetes manifest repository** that ArgoCD watches and syncs continuously.
 
 ## Architecture Diagram
 
-![Architecture Diagram](https://cdn-images-1.medium.com/max/800/1*T5IRoSoiqT8qnYLUprsRUQ.png)
+<!-- Replace the URL below with your own image URL or upload the image to the repo and reference it -->
+![Architecture Diagram](your-image-url-here)
 
 
-## Installation of Terraform
-Follow the below steps to Install the Terraform and another dependency.
+## Installation
+
+Follow the below steps to provision the infrastructure.
 
 1️⃣ Clone the repo
 
-``` git clone https://github.com/piyushsachdeva/10weeksofcloudops-week4-tf.git ```
+```
+git clone https://github.com/abhijeet-007/gitops-project-terraform.git
+```
 
-2️⃣ Let's install dependency to deploy the application
+2️⃣ Install dependencies
 
-``` 
-cd kube_terraform/ToDo-App/
+```
+cd ToDo-App/
 terraform init
 ```
 
-3️⃣ Edit the below file according to your configuration
+3️⃣ Configure the S3 backend — edit `ToDo-App/backend.tf`
 
-`vim kube_terraform/ToDo-App/backend.tf`
-
-add below code
-
-```
+```hcl
 terraform {
   backend "s3" {
-    bucket = "S3-BUCKET-NAME"
-    key    = "backend/TFSTATE-FILE.tfstate"
-    region = "us-east-1"
+    bucket         = "S3-BUCKET-NAME"
+    key            = "backend/TFSTATE-FILE.tfstate"
+    region         = "ap-south-1"
     dynamodb_table = "DYNAMODB-TABLE-NAME"
   }
 }
 ```
 
-Let's set up the variable for our Infrastructure and create one file with the name of terraform.tfvars inside kube_terraform/ToDo-App/backend.tf and add the below conntent into that file.
+4️⃣ Set up variables — create `ToDo-App/terraform.tfvars`
+
+```hcl
+REGION        = "ap-south-1"
+PROJECT_NAME  = "ToDo-App"
+VPC_CIDR      = "10.0.0.0/16"
+PUB_SUB1_CIDR = "10.0.1.0/24"
+PUB_SUB2_CIDR = "10.0.2.0/24"
+PRI_SUB3_CIDR = "10.0.3.0/24"
+PRI_SUB4_CIDR = "10.0.4.0/24"
+```
+
+5️⃣ Preview the infrastructure changes
 
 ```
-REGION          = "us-east-1"
-PROJECT_NAME    = "ToDo-App"
-VPC_CIDR        = "10.0.0.0/16"
-PUB_SUB1_CIDR   = "10.0.1.0/24"
-PUB_SUB2_CIDR   = "10.0.2.0/24"
-PRI_SUB3_CIDR   = "10.0.3.0/24"
-PRI_SUB4_CIDR   = "10.0.4.0/24"
+terraform plan
 ```
 
-Please note that the above file is crucial for setting up the infrastructure, so pay close attention to the values you enter for each variable.
+6️⃣ Provision the infrastructure
 
-It's time to build the infrastructure
+```
+terraform apply
+```
 
-The below command will tell you what terraform is going to create.
+Type `yes` when prompted, or use `--auto-approve` to skip confirmation.
 
-`terraform plan`
+7️⃣ Update kubeconfig to connect to the EKS cluster
 
-Finally, HIT the below command to create the infrastructure...
+```
+aws eks update-kubeconfig --region ap-south-1 --name ToDo-App
+```
 
-`terraform apply`
+8️⃣ Verify nodes are ready
 
-type yes, and it will prompt you for permission or use --auto-approve in the command above.
+```
+kubectl get nodes
+```
 
 
-**This project contains Three GitHub repositories**
+## This project contains Three GitHub repositories
 
-➡️ [App Code] (https://github.com/piyushsachdeva/AppCode)
+➡️ [Application Source Code](https://github.com/abhijeet-007/GitOps_project)
 
-➡️ [Terraform code] (https://github.com/piyushsachdeva/10weeksofcloudops-week4-tf)
+➡️ [Terraform Infrastructure Code](https://github.com/abhijeet-007/gitops-project-terraform)
 
-➡️ [Manifest Repo] (https://github.com/piyushsachdeva/kube_manifest)
+➡️ [Kubernetes Manifest Repository](https://github.com/abhijeet-007/GitOps-project-kube-manifest)
