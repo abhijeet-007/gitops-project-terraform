@@ -6,7 +6,7 @@ Over the past few weeks, I worked on building an end-to-end GitOps deployment pi
 ## Architecture Diagram
 
 <!-- Replace the URL below with your own image URL or upload the image to the repo and reference it -->
-![Architecture Diagram](your-image-url-here)
+![Architecture Diagram](https://raw.githubusercontent.com/abhijeet-007/gitops-project-terraform/main/Gitops_proj_flow.png)
 
 
 ## Installation
